@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),p=require('./physics.js');
+const D=700,h=.5,w=.0005893,m=135,L=80;
+const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+near(p.beta(D,h,w),.41251);
+near(p.beta(D*2,h,w),2*p.beta(D,h,w));
+near(p.beta(D,h*2,w),p.beta(D,h,w)/2);
+near(p.pathDifference(D,h,0),0);
+near(p.intensity(D,h,0,w),0);
+near(p.intensity(D,h,p.beta(D,h,w)/2,w),1,1e-8);
+near(p.intensity(D,h,p.beta(D,h,w),w),0,1e-8);
+const y=h*(D/m-1);near(p.reflectionPoint(D,h,y),m);
+const [lo,hi]=p.bounds(D,h,m,L);near(p.reflectionPoint(D,h,lo),m+L/2);near(p.reflectionPoint(D,h,hi),m-L/2);
+assert.ok(p.overlaps(D,h,y,m,L));assert.ok(!p.overlaps(D,h,0,m,L));
+near(p.intensity(D,h,0,w,false),.25);
+console.log('PASS: 13 analytical checks (spacing, scaling, phase, reflection geometry, finite overlap, direct light).');
