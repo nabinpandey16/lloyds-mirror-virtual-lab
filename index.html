@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lloyd’s Mirror | Virtual Physics Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="physics.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div><p class="eyebrow">COMPUTATIONAL OPTICS / PHY402</p><h1>Lloyd’s mirror</h1><p>Interactive virtual physics laboratory · Nabin Pandey</p></div><a href="https://github.com/nabinpandey16/lloyds-mirror-virtual-lab">Source code ↗</a></header>
+<main>
+<section class="work">
+<div class="panel"><div class="head"><h2>Optical bench</h2><button id="power" aria-pressed="true">Lamp on</button><button id="reset">Reset</button></div>
+<svg id="bench" viewBox="0 0 720 310" role="img" aria-label="Top view of optical bench with direct and reflected light rays"></svg>
+<p class="note">Transverse scale is exaggerated. The solid reflected ray and dashed virtual extension meet at the same point on the mirror.</p>
+<div class="controls">
+<label>Slit → eyepiece <output id="Dout"></output><input id="D" type="range" min="300" max="1000" value="700" step="10"></label>
+<label>Slit → mirror centre <output id="mout"></output><input id="m" type="range" min="80" max="250" value="135" step="5"></label>
+<label>Slit height h <output id="hout"></output><input id="h" type="range" min=".10" max="1.50" value=".50" step=".05"></label>
+<label>Mirror length <output id="Lout"></output><input id="L" type="range" min="20" max="140" value="80" step="5"></label>
+<label>Wavelength <output id="wout"></output><input id="w" type="range" min="400" max="700" value="589.3" step=".1"></label>
+<label>Lamp → slit <output id="aout"></output><input id="a" type="range" min="60" max="200" value="100" step="5"></label>
+</div></div>
+<div class="panel"><div class="head"><h2>Micrometer eyepiece</h2><label class="switch"><input type="checkbox" id="ideal"> Ideal infinite mirror</label></div>
+<div class="stats"><div><small>Fringe spacing β</small><strong id="beta">–</strong></div><div><small>Source separation d</small><strong id="sep">–</strong></div><div><small>Overlap range (y)</small><strong id="overlap">–</strong></div></div>
+<canvas id="fringe" width="1000" height="130" aria-label="Simulated yellow and dark interference fringes"></canvas>
+<svg id="graph" viewBox="0 0 700 165" role="img" aria-label="Relative intensity versus transverse position"></svg>
+<p class="note" id="status" aria-live="polite"></p>
+<label class="switch"><input type="checkbox" id="animate"> Animate ray propagation (schematic)</label></div>
+</section>
+<aside class="panel theory"><h2>Physics behind the pattern</h2>
+<h3>01 · Coherent sources</h3><p>The slit S and its reflected virtual image S′ are separated by d = 2h. Their waves overlap above the mirror.</p>
+<h3>02 · Optical path difference</h3><div class="eq">Δ = √(D²+(y+h)²) − √(D²+(y−h)²)</div><p>For small angles, Δ ≈ 2hy/D. Reflection adds a phase shift of π in this idealized model.</p>
+<h3>03 · Intensity</h3><div class="eq">I/I<sub>max</sub> = sin²(πΔ/λ)</div><p>Equal coherent amplitudes are assumed. Dark fringes satisfy Δ = nλ; bright fringes satisfy Δ = (n+½)λ. The ideal zero-path fringe is dark, although it need not be visible with a finite mirror.</p>
+<h3>04 · Wavelength measurement</h3><div class="eq">β ≈ λD/(2h)<br>λ ≈ βd/D</div><p>Measure N intervals using a travelling eyepiece: β = |x₂−x₁|/N. Measure d independently; do not assume the accepted wavelength when analyzing real measurements.</p>
+<h3>05 · Finite mirror</h3><div class="eq">x<sub>r</sub> = Dh/(h+y)</div><p>A reflected ray exists only when its specular point lies on the mirror. Outside the overlap the model shows direct light alone. Toggle the ideal mirror for the textbook pattern.</p>
+<h3>Lab configuration</h3><p>Slit at 0 cm and mirror centre at 13.5 cm were supplied from my lab. D = 70 cm, h = 0.5 mm, lamp distance = 10 cm and mirror length = 8 cm are illustrative starting values, not observations.</p>
+<h3>Limitations</h3><p>Geometrical optics, monochromatic light, equal amplitudes, exact path difference, ideal phase reversal. No diffraction, spectral doublet, alignment errors, reflectivity variation or instrument optics. Colours and ray motion are illustrative.</p>
+</aside>
+</main><footer>Created by Nabin Pandey · B.Sc. Physics, Tri-Chandra Multiple Campus, TU · code and visualization developed with ChatGPT assistance. Theoretical simulation, not measured data.</footer>
+</body></html>
